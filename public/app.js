@@ -18,7 +18,7 @@ function addMessage(role, content, sources=[], target=$("message-list")){
   const row=document.createElement("div"); row.className="msg "+(role==="user"?"user":"assistant");
   const avatar=document.createElement("div"); avatar.className="avatar"; avatar.textContent=role==="user"?"S":"D";
   const bubble=document.createElement("div"); bubble.className="bubble"; bubble.textContent=content;
-  if(sources.length){const box=document.createElement("div");box.className="sources";box.textContent="Foydalanilgan manbalar:";for(const s of sources){const a=document.createElement("a");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+s.title;a.append(document.createTextNode(""));box.append(a)}bubble.append(box)}
+  if(sources.length){const box=document.createElement("div");box.className="sources";box.textContent="Foydalanilgan manbalar:";for(const s of sources){const a=document.createElement("a");try { const u=new URL(s.url); if (!["http:","https:"].includes(u.protocol)) continue; a.href=u.href; } catch { continue; } a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+s.title;a.append(document.createTextNode(""));box.append(a)}bubble.append(box)}
   row.append(avatar,bubble);target.append(row);messagesEl.scrollTop=messagesEl.scrollHeight;return bubble;
 }
 function newChat(){history=[];save();showWelcome();input.focus()}
@@ -38,7 +38,7 @@ form.addEventListener("submit",async e=>{
     const response=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:history.slice(-12).map(({role,content})=>({role,content})),search:$("web-toggle").checked})});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"Xatolik yuz berdi.");
     pending.classList.remove("typing");pending.textContent=data.reply;
-    if(data.sources?.length){const box=document.createElement("div");box.className="sources";box.textContent="Manbalar:";for(const s of data.sources){const a=document.createElement("a");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+s.title;box.append(a)}pending.append(box)}
+    if(data.sources?.length){const box=document.createElement("div");box.className="sources";box.textContent="Manbalar:";for(const s of data.sources){const a=document.createElement("a");try { const u=new URL(s.url); if (!["http:","https:"].includes(u.protocol)) continue; a.href=u.href; } catch { continue; } a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+s.title;box.append(a)}pending.append(box)}
     history.push({role:"assistant",content:data.reply,sources:data.sources||[]});save();
   }catch(err){pending.classList.remove("typing");pending.classList.add("error");pending.textContent="Xatolik: "+err.message}
   finally{send.disabled=false;input.focus()}
