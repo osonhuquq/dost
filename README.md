@@ -3,32 +3,26 @@
 DOST — o‘zbek tilida tabiiy suhbatlashish, savollarga javob berish va internetdan manbalar topishga mo‘ljallangan AI suhbatdosh.
 
 ## Imkoniyatlar
-- Mobilga mos chat interfeysi.
-- OpenAI Chat Completions API orqali javoblar.
-- Tavily orqali internet qidiruvi (kalit sozlangan bo‘lsa).
-- Suhbat tarixi brauzerning localStorage xotirasida saqlanadi va foydalanuvchi uni tozalashi mumkin.
-- API kalitlari faqat serverda saqlanadi.
+- Telefon va kompyuterga mos chat interfeysi.
+- OpenAI API orqali AI javoblari.
+- Tavily API kaliti bo‘lsa, internet qidiruvi va manbalar.
+- Suhbat tarixi brauzerning o‘zida saqlanadi.
+- API kalitlari faqat hosting serveridagi maxfiy environment variables ichida saqlanadi.
+- Sog‘liq tekshiruvi: `/api/health`.
 
-## Ishga tushirish
-Talab: Node.js 20 yoki undan yangisi.
+## Render orqali joylashtirish
+1. Render hisobiga kiring va **New → Blueprint** ni tanlang.
+2. GitHub'dagi `osonhuquq/dost` repozitoriyasini ulang.
+3. Render `render.yaml` faylini o‘qib servisni yaratadi.
+4. Servis Environment bo‘limida `OPENAI_API_KEY` ni kiriting.
+5. Internet qidiruvi uchun `TAVILY_API_KEY` ni ham kiriting. Bu ixtiyoriy.
+6. Deploy tugagach, Render bergan `onrender.com` manzilini oching.
 
-1. Reponi kompyuterga yuklab oling.
-2. `.env.example` faylidan nusxa olib, `.env` deb nomlang.
-3. `OPENAI_API_KEY` va `TAVILY_API_KEY` qiymatlarini kiriting.
-4. Terminalda `npm start` buyrug‘ini bajaring.
-5. Brauzerda `http://localhost:3000` ni oching.
+## Mahalliy ishga tushirish
+Node.js 20+ kerak. `.env.example` dan `.env` yarating, API kalitlarini kiriting va `npm start` ni bajaring.
 
-Tavily kaliti bo‘lmasa, internet qidiruvi ishlamaydi. OpenAI kaliti bo‘lmasa, AI javob bera olmaydi.
-
-## Tuzilma
-- `server.js` — AI va qidiruv backend'i.
-- `public/index.html` — chat sahifasi.
-- `public/style.css` — dizayn.
-- `public/app.js` — chat mantiqi.
-- `.env.example` — kerakli muhit o‘zgaruvchilari.
-
-## Xavfsizlik va keyingi bosqich
-- Haqiqiy API kalitlarini hech qachon GitHub'ga joylamang.
-- Hozirgi versiya prototip: ommaviy ishga tushirishdan oldin autentifikatsiya, doimiy ma’lumotlar bazasi, kuchli rate-limit, monitoring va maxfiylik siyosati kerak.
-- Suhbat tarixi hozircha faqat foydalanuvchining brauzerida saqlanadi; serverda foydalanuvchilararo xotira yo‘q.
-- DOST AI ekanini ochiq aytadi, o‘zini inson deb ko‘rsatmaydi.
+## Muhim
+- Haqiqiy API kalitlarini GitHub'ga joylamang.
+- Sayt havolasi ochiq bo‘ladi; havolani bilgan har kim kira oladi.
+- AI va internet qidiruvi provayderlarining ishlatilishi xarajat keltirishi mumkin. API hisobidagi sarfni kuzatib boring.
+- Suhbatlar serverda saqlanmaydi; hozircha faqat brauzerning localStorage xotirasida turadi.
