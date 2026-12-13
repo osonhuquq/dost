@@ -7,9 +7,20 @@ const MIME={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",
 function json(res,status,data){res.writeHead(status,{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"});res.end(JSON.stringify(data));}
 function normalize(s){return String(s||"").toLocaleLowerCase("uz").replace(/[ʻ’‘'"`.,!?;:()\[\]{}]/g," ").replace(/\s+/g," ").trim();}
 function scoreLaw(q,law){const terms=normalize(q).split(" ").filter(x=>x.length>2), hay=normalize([law.title,law.category,law.summary,law.keywords].join(" "));return terms.reduce((n,t)=>n+(hay.includes(t)?(law.title.toLocaleLowerCase("uz").includes(t)?4:1):0),0);}
+function casualReply(query){
+ const q=query;
+ if(/^(salom|assalomu alaykum|assalom|alaykum assalom|hello|hi|hey|привет|здравствуйте)(\\s|$)/.test(q)) return "Va alaykum assalom! 👋 Men DOST HUQUQman. O‘zbekiston qonunchiligi bo‘yicha savollaringizga sodda tushuntirish va misollar bilan yordam beraman. Sizga qanday yordam kerak?";
+ if(/^(qalaysan|qalesan|ishlar qalay|nima gap|yaxshimisan)(\\s|$)/.test(q)) return "Rahmat, hammasi joyida! 😊 Sizda ishlar qalay? Huquq bo‘yicha savolingiz bo‘lsa, bemalol yozing.";
+ if(/^(rahmat|katta rahmat|tashakkur|спасибо|thanks)(\\s|$)/.test(q)) return "Arzimaydi! 😊 Yana savolingiz bo‘lsa, bemalol so‘rang.";
+ if(/^(xayr|hayr|ko'rishguncha|korishguncha|bye|пока)(\\s|$)/.test(q)) return "Xayr! O‘qishlaringizga omad! 👋";
+ if(/^(kimsan|kim san|sen kimsan|o'zing kimsan|uzing kimsan)(\\s|$)/.test(q)) return "Men DOST HUQUQman — O‘zbekiston qonunchiligini sodda tilda tushuntirishga mo‘ljallangan yordamchiman. Hozircha asosiy vazifam huquqiy ma’lumot berish.";
+ if(/^(nima qila olasan|nima qila ol(a|asan)san|yordam|help)(\\s|$)/.test(q)) return "Men qonunlar, huquqiy tushunchalar va oddiy huquqiy vaziyatlarni tushuntirishga yordam beraman. Masalan: mehnat ta’tili, aliment, meros, jinoyat va ma’muriy javobgarlik haqida so‘rashingiz mumkin.";
+ return null;
+}
 function answer(q){const query=normalize(q);if(!query)return {reply:"Savolingizni yozing. Masalan: “Mehnat kodeksida ta’til qanday beriladi?”",laws:[]};
+ const casual=casualReply(query);if(casual)return {reply:casual,laws:[]};
  const ranked=laws.map(l=>({...l,score:scoreLaw(query,l)})).sort((a,b)=>b.score-a.score).filter(x=>x.score>0).slice(0,4);
- if(!ranked.length)return {reply:"Bu savol bo‘yicha 40 ta huquqiy hujjat ro‘yxatidan aniq mos mavzu topilmadi. Qonun nomi yoki mavzuni aniqroq yozing. Rasmiy va amaldagi matnni LexUZ’dan tekshirish kerak.",laws:[]};
+ if(!ranked.length)return {reply:"Bu savolni hozirgi huquqiy hujjatlar katalogimdan aniqlay olmadim. Savolingizni boshqacharoq yozib ko‘ring yoki qaysi qonun/sohaga tegishli ekanini ayting. Men hozircha umumiy suhbat va barcha mavzular bo‘yicha erkin fikrlaydigan AI emasman; asosan katalogdagi huquqiy ma’lumotlar bilan ishlayman.",laws:[]};
  const parts=ranked.map((l,i)=>`${i+1}. ${l.title}\nSoha: ${l.category}\nSodda tushuntirish: ${l.summary}\nMisol: ${l.example}\nRasmiy matn: ${l.source}`);
  return {reply:"Savolingizga mos hujjatlar bo‘yicha qisqa ma’lumot:\n\n"+parts.join("\n\n")+"\n\nEslatma: bu o‘quv ma’lumoti, individual yuridik xulosa emas. Aniq modda, istisno yoki jazo masalasida LexUZ’dagi amaldagi tahrirni tekshiring.",laws:ranked.map(({id,title,category,source})=>({id,title,category,source}))};
 }
