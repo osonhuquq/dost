@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="DOST — internet bilan ishlaydigan AI suhbatdosh.">
+  <title>DOST — AI suhbatdoshing</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">D</span><span>DOST<small>AI suhbatdoshing</small></span></a>
+      <button id="new-chat" class="new-chat">＋ Yangi suhbat</button>
+      <div class="side-label">SOZLAMALAR</div>
+      <label class="toggle-row"><span>Internet qidiruvi</span><input id="web-toggle" type="checkbox" checked><i></i></label>
+      <button id="clear-chat" class="side-action">⌫ Suhbat tarixini tozalash</button>
+      <div class="sidebar-bottom">DOST — sun’iy intellekt.<br>U ba’zan xato qilishi mumkin.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="menu" aria-label="Menyu">☰</button><span class="status-dot"></span><span>DOST <small>onlayn AI</small></span><span class="top-spacer"></span><span class="secure">● Maxfiy suhbat</span></header>
+      <section id="messages" class="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div><p class="eyebrow">SALOM, MEN DOSTMAN</p>
+          <h1>Bugun nima haqida<br><em>suhbatlashamiz?</em></h1>
+          <p class="welcome-copy">Savolingni ber, fikr almashamiz yoki internetdan kerakli ma’lumotni topamiz.</p>
+          <div class="suggestions">
+            <button data-prompt="O‘zing haqingda gapirib ber">✦ O‘zing haqingda</button>
+            <button data-prompt="Bugungi muhim yangiliklarni qisqacha ayt">◷ Yangiliklar</button>
+            <button data-prompt="Menga yangi narsani o‘rgat">⌁ Biror narsa o‘rgat</button>
+          </div>
+        </div>
+      </section>
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="DOST’ga xabar yoz..." maxlength="4000"></textarea><button id="send" type="submit" aria-label="Yuborish">↑</button></form>
+        <p class="disclaimer">DOST AI tomonidan yaratilgan javoblarni tekshirib ko‘ring.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body></html>
