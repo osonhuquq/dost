@@ -1,9 +1,9 @@
 {
   "name": "dost-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "DOST — a friendly AI companion with web search",
   "type": "module",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "check": "node --check server.js && node --check public/app.js" },
   "engines": { "node": ">=20" }
 }
